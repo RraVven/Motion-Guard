@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotionGuard | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar panel">
+      <a class="brand" href="#" aria-label="MotionGuard home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Motion<span class="brand-accent">Guard</span></span>
+      </a>
+
+      <div class="topbar-center">
+        <span class="eyebrow">IOT MONITORING SYSTEM</span>
+        <h1>Overview</h1>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-indicator"><span></span> System monitoring</div>
+        <div class="date-block">
+          <span class="eyebrow">TODAY</span>
+          <strong id="currentDate">14 December 2026</strong>
+        </div>
+        <div class="avatar" aria-label="User profile">MG</div>
+      </div>
+    </header>
+
+    <section class="main-grid" aria-label="Dashboard overview">
+      <article class="panel sensor-panel">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">REAL-TIME MONITORING</span>
+            <h2>Sensor Status</h2>
+          </div>
+          <span class="status-pill status-normal" id="sensorBadge"><span></span><span id="badgeText">NORMAL</span></span>
+        </div>
+
+        <div class="sensor-visual" id="sensorVisual">
+          <div class="sensor-orbit orbit-one"></div>
+          <div class="sensor-orbit orbit-two"></div>
+          <div class="sensor-core">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 10v8M32 46v8M10 32h8M46 32h8M16.4 16.4l5.7 5.7M41.9 41.9l5.7 5.7M47.6 16.4l-5.7 5.7M22.1 41.9l-5.7 5.7"/>
+              <circle cx="32" cy="32" r="11"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="sensor-copy">
+          <h3 id="sensorTitle">No Motion Detected</h3>
+          <p id="sensorDescription">PIR sensor is active and monitoring the area.</p>
+        </div>
+
+        <div class="sensor-footer">
+          <div><span class="mini-dot"></span><span>ESP32 Motion Sensor</span></div>
+        </div>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="card-heading chart-heading">
+          <div>
+            <span class="eyebrow">ACTIVITY ANALYTICS</span>
+            <h2>Motion Activity</h2>
+            <p class="card-subtitle">Movement detected over the last 24 hours.</p>
+          </div>
+          <div class="chart-total">
+            <span class="eyebrow">TOTAL TODAY</span>
+            <strong id="chartTotal">128 <small>events</small></strong>
+          </div>
+        </div>
+        <div class="chart-legend"><span class="legend-dot"></span> Detection events</div>
+        <div class="chart-wrap">
+          <canvas id="activityChart" aria-label="Motion activity chart"></canvas>
+        </div>
+        <div class="chart-x-labels"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div>
+      </article>
+
+      <article class="panel stat-card">
+        <div class="stat-top">
+          <span class="stat-icon blue-icon">⌁</span>
+          <span class="eyebrow">TODAY</span>
+        </div>
+        <p class="stat-label">Total Detection</p>
+        <div class="stat-value" id="totalDetection">128</div>
+        <p class="stat-foot"><span class="trend-up">↗</span> Motion events recorded</p>
+      </article>
+
+      <article class="panel stat-card">
+        <div class="stat-top">
+          <span class="stat-icon purple-icon">◷</span>
+          <span class="eyebrow">LATEST EVENT</span>
+        </div>
+        <p class="stat-label">Last Detection</p>
+        <div class="stat-value stat-time" id="lastDetection">14:32</div>
+        <p class="stat-foot" id="lastDetectionDate">Today · Sensor PIR</p>
+      </article>
+
+      <article class="panel stat-card">
+        <div class="stat-top">
+          <span class="stat-icon green-icon">⌁</span>
+          <span class="eyebrow">CONNECTION</span>
+        </div>
+        <p class="stat-label">Device Status</p>
+        <div class="stat-value online-value" id="deviceStatus">Online</div>
+        <p class="stat-foot"><span class="online-dot"></span> ESP32 connected</p>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <span>MotionGuard <span class="footer-separator">/</span> IoT Motion Detection</span>
+      <span>Dashboard preview · Demo data</span>
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
